@@ -10,6 +10,10 @@ Ce dépôt construit trois images complémentaires pour connecter ChatGPT, Codex
 
 La passerelle OAuth est la seule entrée à publier derrière le reverse proxy. Le serveur principal écoute uniquement sur l’adresse locale d’Unraid.
 
+Le serveur peut également exposer un module optionnel de gestion DNS OVHcloud,
+limité à `hugotlab.fr`. Il est désactivé par défaut et utilise un fichier secret
+persistant monté en lecture seule. Voir le [guide de préparation et de déploiement DNS](docs/ovh-dns.md).
+
 ## Protections intégrées
 
 - images exécutées sans privilèges et avec un système de fichiers en lecture seule ;

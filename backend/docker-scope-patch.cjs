@@ -12,7 +12,7 @@ function replaceOnce(expected, replacement) {
 
 replaceOnce(
   'import { registerApiV4Tools } from "./api-v4-tools.js";',
-  'import { registerApiV4Tools } from "./api-v4-tools.js";\nimport { registerComposeTools } from "./compose-tools.js";',
+  'import { registerApiV4Tools } from "./api-v4-tools.js";\nimport { registerComposeTools } from "./compose-tools.js";\nimport { registerOvhDnsTools } from "./ovh-dns-tools.js";',
 );
 
 replaceOnce(
@@ -27,6 +27,7 @@ replaceOnce(
         server.registerTool = register;
     }
     registerComposeTools(server);
+    registerOvhDnsTools(server);
     registerApiV4Tools(server, client, readFacade, {...config, allowMutations: false, allowDestructiveMutations: false});`,
 );
 replaceOnce(

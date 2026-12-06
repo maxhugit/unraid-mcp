@@ -5,3 +5,7 @@ oauth-state/
 *.key
 *.log
 __pycache__/
+node_modules/
+ovh_client_secret
+secrets/
+*.bak.*
