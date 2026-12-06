@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   build:
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -75,7 +76,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Vérifier la syntaxe de l’outil MCP
-        run: node --check backend/compose-tools.js
+        run: |
+          node --check backend/compose-tools.js
+          node --check backend/ovh-dns-client.js
+          node --check backend/ovh-dns-tools.js
+
+      - name: Installer Node pour les tests MCP
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Tester les outils DNS sans appels OVHcloud
+        run: |
+          npm ci --prefix backend --ignore-scripts
+          npm test --prefix backend
+
+      - name: Vérifier le script de préparation Unraid
+        run: |
+          bash -n scripts/prepare-ovh-dns.sh
+          sudo python3 -m unittest discover -s scripts/tests -v
 
       - name: Tester l’agent Compose
         run: python3 -m unittest discover -s compose-agent/tests -v

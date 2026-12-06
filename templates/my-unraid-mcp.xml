@@ -21,4 +21,5 @@
   <DonateLink/>
   <Requires>Créez d’abord /mnt/user/appdata/unraid-mcp/backend.env à partir de config/backend.env.example.</Requires>
   <TailscaleStateDir/>
+  <Config Name="Secret client OVHcloud (optionnel)" Target="/run/secrets/ovh_client_secret" Default="" Mode="ro" Description="Laisser vide si le module OVHcloud est désactivé. Sinon, chemin du fichier secret préparé localement sur Unraid, propriétaire 65532:65532 et mode 400." Type="Path" Display="always" Required="false" Mask="false"></Config>
 </Container>

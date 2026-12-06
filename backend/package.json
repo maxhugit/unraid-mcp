@@ -1,0 +1,11 @@
+{
+  "name": "unraid-mcp-local-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}
