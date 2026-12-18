@@ -128,6 +128,8 @@ Dans l’interface Unraid, ouvrez **Docker**, puis **Ajouter un conteneur** et c
 2. `unraid-mcp` ;
 3. `unraid-mcp-oauth`.
 
+Si le fournisseur OpenID Connect est hébergé sur le même serveur, placez sa base de données et son cache avant lui dans le démarrage automatique, puis démarrez la passerelle. En cas de panne réseau, de réponse HTTP 408, 429 ou 5xx, ou de JSON illisible pendant la découverte OIDC, la passerelle attend 2, 4, 8, 16 puis 30 secondes entre les tentatives. Elle ne sert aucune requête avant la réussite de la découverte. Le modèle Unraid applique `--restart=unless-stopped`. Pour un conteneur existant, ajoutez ce paramètre dans les options avancées du modèle et appliquez la mise à jour de l’image.
+
 Vérifiez particulièrement que le montage `/stacks/codex-web` pointe vers le dossier réel de la stack, par défaut `/mnt/pool/appdata/codex-web`. Vérifiez également les chemins `appdata` si votre stockage n’utilise pas `/mnt/user/appdata`.
 
 ## 7. Configurer le reverse proxy

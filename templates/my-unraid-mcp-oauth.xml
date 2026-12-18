@@ -14,7 +14,7 @@
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/maxhugit/unraid-mcp/main/templates/my-unraid-mcp-oauth.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/IDmedia/hass-unraid/main/extras/logo.png</Icon>
-  <ExtraParams>--read-only --cap-drop=ALL --security-opt=no-new-privileges:true --memory=512m --pids-limit=128 --tmpfs=/tmp:rw,noexec,nosuid,size=32m</ExtraParams>
+  <ExtraParams>--restart=unless-stopped --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --memory=512m --pids-limit=128 --tmpfs=/tmp:rw,noexec,nosuid,size=32m</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DonateText/>
